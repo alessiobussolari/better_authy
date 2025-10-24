@@ -1,0 +1,15 @@
+class Create<%= rate_limit_log_class_name.pluralize %> < ActiveRecord::Migration<%= migration_version %>
+  def change
+    create_table :<%= rate_limit_log_table_name %> do |t|
+      t.string :action, null: false, limit: 50
+      t.string :identifier, null: false, limit: 255
+      t.integer :attempts, default: 1, null: false
+      t.datetime :expires_at, null: false
+
+      t.timestamps
+    end
+
+    add_index :<%= rate_limit_log_table_name %>, [:action, :identifier], unique: true, name: 'index_<%= rate_limit_log_table_name %>_on_action_and_identifier'
+    add_index :<%= rate_limit_log_table_name %>, :expires_at
+  end
+end

@@ -1,0 +1,16 @@
+class Create<%= otp_setting_class_name.pluralize %> < ActiveRecord::Migration<%= migration_version %>
+  def change
+    create_table :<%= otp_setting_table_name %> do |t|
+      t.references :<%= user_class_name.underscore %>, null: false, foreign_key: { to_table: :<%= user_table_name %> }, index: { unique: true }
+      t.string :encrypted_secret
+      t.string :encrypted_secret_iv
+      t.string :otp_type, null: false, default: 'totp', limit: 10
+      t.integer :counter, default: 0
+      t.datetime :enabled_at
+      t.datetime :last_used_at
+      t.integer :backup_codes_count, default: 10
+
+      t.timestamps
+    end
+  end
+end

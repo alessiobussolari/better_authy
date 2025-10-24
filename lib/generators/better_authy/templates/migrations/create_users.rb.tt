@@ -1,0 +1,19 @@
+class Create<%= user_class_name.pluralize %> < ActiveRecord::Migration<%= migration_version %>
+  def change
+    create_table :<%= user_table_name %> do |t|
+      t.string :email, null: false
+      t.datetime :email_verified_at
+      t.datetime :last_sign_in_at
+      t.string :last_sign_in_ip, limit: 45  # IPv6 max length
+      t.integer :sign_in_count, default: 0, null: false
+      t.datetime :suspended_at
+      t.datetime :locked_at
+
+      t.timestamps
+    end
+
+    add_index :<%= user_table_name %>, :email, unique: true
+    add_index :<%= user_table_name %>, :suspended_at
+    add_index :<%= user_table_name %>, :locked_at
+  end
+end

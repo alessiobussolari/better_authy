@@ -1,0 +1,14 @@
+class Create<%= otp_recovery_code_class_name.pluralize %> < ActiveRecord::Migration<%= migration_version %>
+  def change
+    create_table :<%= otp_recovery_code_table_name %> do |t|
+      t.references :<%= user_class_name.underscore %>, null: false, foreign_key: { to_table: :<%= user_table_name %> }
+      t.string :code_digest, null: false, limit: 60
+      t.datetime :used_at
+
+      t.timestamps
+    end
+
+    add_index :<%= otp_recovery_code_table_name %>, :code_digest, unique: true
+    add_index :<%= otp_recovery_code_table_name %>, [:<%= user_foreign_key %>, :used_at]
+  end
+end

@@ -1,0 +1,1 @@
+BetterAuthy.configure { |c| c.user_class_name = 'User' }
